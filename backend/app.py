@@ -149,3 +149,7 @@ def training_status(run_id: UUID):
 @app.post('/api/training/{run_id}/stop')
 def stop_training(run_id: UUID):
     return jobs.stop(str(run_id))
+
+# Final project endpoints keep the six-class HW2 routes compatible.
+from backend.hw4 import router as hw4_router
+app.include_router(hw4_router)

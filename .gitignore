@@ -28,3 +28,9 @@ output/
 # Local interactive training experiments
 /backend/model/runs/
 /training/results/runs/
+
+# Local worktree links to existing environments/data (also match symlinks)
+/.venv
+/data/raw
+/data/cache
+/frontend/node_modules
