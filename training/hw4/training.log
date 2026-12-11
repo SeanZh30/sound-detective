@@ -1,0 +1,50 @@
+fold=1 epoch=10 val=0.563
+fold=1 epoch=20 val=0.537
+fold=1 epoch=30 val=0.579
+fold=1 epoch=40 val=0.563
+Finished fold 1: test=0.5601 seconds=16.1
+fold=2 epoch=10 val=0.525
+fold=2 epoch=20 val=0.522
+fold=2 epoch=30 val=0.541
+fold=2 epoch=40 val=0.563
+Finished fold 2: test=0.5214 seconds=14.6
+fold=3 epoch=10 val=0.583
+fold=3 epoch=20 val=0.557
+fold=3 epoch=30 val=0.583
+fold=3 epoch=40 val=0.570
+Finished fold 3: test=0.5211 seconds=15.3
+fold=4 epoch=10 val=0.693
+fold=4 epoch=20 val=0.712
+fold=4 epoch=30 val=0.694
+fold=4 epoch=40 val=0.672
+Finished fold 4: test=0.5909 seconds=15.4
+fold=5 epoch=10 val=0.572
+fold=5 epoch=20 val=0.549
+fold=5 epoch=30 val=0.565
+fold=5 epoch=40 val=0.535
+Finished fold 5: test=0.5662 seconds=16.5
+fold=6 epoch=10 val=0.611
+fold=6 epoch=20 val=0.611
+fold=6 epoch=30 val=0.690
+fold=6 epoch=40 val=0.643
+Finished fold 6: test=0.5468 seconds=17.0
+fold=7 epoch=10 val=0.584
+fold=7 epoch=20 val=0.660
+fold=7 epoch=30 val=0.615
+fold=7 epoch=40 val=0.627
+Finished fold 7: test=0.6217 seconds=17.9
+fold=8 epoch=10 val=0.710
+fold=8 epoch=20 val=0.752
+fold=8 epoch=30 val=0.730
+fold=8 epoch=40 val=0.724
+Finished fold 8: test=0.6141 seconds=18.9
+fold=9 epoch=10 val=0.713
+fold=9 epoch=20 val=0.681
+fold=9 epoch=30 val=0.651
+fold=9 epoch=40 val=0.664
+Finished fold 9: test=0.6973 seconds=17.3
+fold=10 epoch=10 val=0.560
+fold=10 epoch=20 val=0.572
+fold=10 epoch=30 val=0.552
+fold=10 epoch=40 val=0.560
+Finished fold 10: test=0.6117 seconds=17.3

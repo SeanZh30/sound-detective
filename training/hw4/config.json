@@ -1,0 +1,10 @@
+{
+  "model": "gmlp", "width": 64, "depth": 2, "dropout": 0.25,
+  "epochs": 40, "batch_size": 128, "learning_rate": 0.001,
+  "weight_decay": 0.01, "seed": 7400, "test_folds": [1,2,3,4,5,6,7,8,9,10],
+  "selection": "minimum validation cross-entropy; test used only after checkpoint selection",
+  "split": "same source-purged official folds as HW3; cyclic next fold for validation",
+  "comparison": "system comparison, not isolated architecture ablation: optimizer, capacity and budget differ from HW3",
+  "hypothesis": "Residual channel mixing and multiplicative token mixing can improve global/local feature integration without a saturating sigmoid routing bottleneck.",
+  "reference": "https://arxiv.org/abs/2105.08050"
+}

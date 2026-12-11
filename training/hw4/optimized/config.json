@@ -1,0 +1,16 @@
+{
+  "protocol": "predeclared bounded validation-only selection within each outer fold",
+  "follow_up": "Original HW3 and first HW4 test results were already observed; exploratory benchmark follow-up, not external confirmation.",
+  "encoder": "Frozen original AudioSet-pretrained PANNs Cnn6; not HW2 fine-tuned weights",
+  "pretraining_overlap": "No audit of overlap between external AudioSet pretraining and UrbanSound8K source content is available.",
+  "split": "Identical source-purged HW3 train/validation/test masks",
+  "seed": 7400, "epochs": 60, "batch_size": 128,
+  "test_folds": [1,2,3,4,5,6,7,8,9,10],
+  "selection": "For each outer fold, choose epoch and one of two gMLP configurations solely by that fold's validation cross-entropy; global linear ablation reported separately. No aggregate cross-fold configuration selection.",
+  "candidates": [
+    {"id":"gmlp_regularized","kind":"gmlp","width":32,"dropout":0.5,"lr":0.0005,"weight_decay":0.05,"label_smoothing":0.05},
+    {"id":"gmlp_strong","kind":"gmlp","width":32,"dropout":0.7,"lr":0.0003,"weight_decay":0.1,"label_smoothing":0.1},
+    {"id":"linear","kind":"linear","width":32,"dropout":0.5,"lr":0.001,"weight_decay":0.01,"label_smoothing":0.05}
+  ],
+  "comparison": "External pretraining and richer features differ from HW3; gains are not attributable to gMLP alone. Linear head controls representation/pretraining."
+}

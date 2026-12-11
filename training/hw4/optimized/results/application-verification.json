@@ -1,0 +1,8 @@
+{
+  "python_tests_passed": 28,
+  "frontend_tests_passed": 20,
+  "frontend_build_passed": true,
+  "live_browser_checks_passed": true,
+  "encoder_cpu_mps_max_absolute_difference": 3.814697265625e-06,
+  "checkpoint_and_live_prediction_parity_passed": true
+}

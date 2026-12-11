@@ -1,0 +1,16 @@
+{
+  "test_predictions_per_model": 8732,
+  "fold_count": 10,
+  "counts_and_test_order_match_hw3": true,
+  "final_model": "transfer",
+  "unique_final_predictions": 8732,
+  "models_verified": [
+    "baseline",
+    "concat",
+    "fixed",
+    "gated",
+    "gmlp",
+    "transfer_linear",
+    "transfer"
+  ]
+}

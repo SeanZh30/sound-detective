@@ -1,0 +1,50 @@
+fold 1 gmlp_regularized: selected epoch=7, validation CE=0.6043, accuracy=0.7939
+fold 1 gmlp_strong: selected epoch=34, validation CE=0.6083, accuracy=0.7872
+fold 1 linear: selected epoch=60, validation CE=0.6011, accuracy=0.7962
+FINISHED transfer fold 1: test=0.8717
+FINISHED transfer_linear fold 1: test=0.8477
+fold 2 gmlp_regularized: selected epoch=8, validation CE=0.8638, accuracy=0.7373
+fold 2 gmlp_strong: selected epoch=23, validation CE=0.8305, accuracy=0.7416
+fold 2 linear: selected epoch=39, validation CE=0.7478, accuracy=0.7470
+FINISHED transfer fold 2: test=0.7782
+FINISHED transfer_linear fold 2: test=0.7759
+fold 3 gmlp_regularized: selected epoch=9, validation CE=0.5787, accuracy=0.8323
+fold 3 gmlp_strong: selected epoch=25, validation CE=0.5846, accuracy=0.8263
+fold 3 linear: selected epoch=22, validation CE=0.5727, accuracy=0.8061
+FINISHED transfer fold 3: test=0.7524
+FINISHED transfer_linear fold 3: test=0.7481
+fold 4 gmlp_regularized: selected epoch=13, validation CE=0.6091, accuracy=0.8205
+fold 4 gmlp_strong: selected epoch=31, validation CE=0.6123, accuracy=0.8312
+fold 4 linear: selected epoch=44, validation CE=0.5867, accuracy=0.8365
+FINISHED transfer fold 4: test=0.8111
+FINISHED transfer_linear fold 4: test=0.8010
+fold 5 gmlp_regularized: selected epoch=4, validation CE=0.7956, accuracy=0.7716
+fold 5 gmlp_strong: selected epoch=9, validation CE=0.8156, accuracy=0.7691
+fold 5 linear: selected epoch=9, validation CE=0.8008, accuracy=0.7679
+FINISHED transfer fold 5: test=0.8141
+FINISHED transfer_linear fold 5: test=0.8109
+fold 6 gmlp_regularized: selected epoch=9, validation CE=0.5981, accuracy=0.7983
+fold 6 gmlp_strong: selected epoch=22, validation CE=0.6433, accuracy=0.7912
+fold 6 linear: selected epoch=31, validation CE=0.6175, accuracy=0.7864
+FINISHED transfer fold 6: test=0.7752
+FINISHED transfer_linear fold 6: test=0.7582
+fold 7 gmlp_regularized: selected epoch=16, validation CE=0.6058, accuracy=0.8474
+fold 7 gmlp_strong: selected epoch=51, validation CE=0.6177, accuracy=0.8486
+fold 7 linear: selected epoch=26, validation CE=0.5740, accuracy=0.8300
+FINISHED transfer fold 7: test=0.7876
+FINISHED transfer_linear fold 7: test=0.7876
+fold 8 gmlp_regularized: selected epoch=13, validation CE=0.5606, accuracy=0.8248
+fold 8 gmlp_strong: selected epoch=23, validation CE=0.5719, accuracy=0.8321
+fold 8 linear: selected epoch=28, validation CE=0.5479, accuracy=0.8370
+FINISHED transfer fold 8: test=0.8114
+FINISHED transfer_linear fold 8: test=0.8325
+fold 9 gmlp_regularized: selected epoch=12, validation CE=0.5547, accuracy=0.8447
+fold 9 gmlp_strong: selected epoch=36, validation CE=0.5475, accuracy=0.8387
+fold 9 linear: selected epoch=40, validation CE=0.5547, accuracy=0.8411
+FINISHED transfer fold 9: test=0.8174
+FINISHED transfer_linear fold 9: test=0.8321
+fold 10 gmlp_regularized: selected epoch=10, validation CE=0.4551, accuracy=0.8694
+fold 10 gmlp_strong: selected epoch=26, validation CE=0.4762, accuracy=0.8591
+fold 10 linear: selected epoch=40, validation CE=0.4628, accuracy=0.8499
+FINISHED transfer fold 10: test=0.8507
+FINISHED transfer_linear fold 10: test=0.8423

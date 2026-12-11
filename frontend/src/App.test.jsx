@@ -5,6 +5,7 @@ import clips from '../../data/samples/dataset.json';
 import { STORAGE_KEY } from './model.js';
 
 async function mount() {
+  window.location.hash = '#hw2';
   const view = render(<App />);
   await waitFor(() => expect(screen.getByRole('button', { name: 'Play', exact: true })).toBeEnabled());
   return view;

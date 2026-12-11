@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import clips from '../../data/samples/dataset.json';
 import HW3 from './components/HW3.jsx';
+import HW4 from './components/HW4.jsx';
 import PredictionPanel from './components/PredictionPanel.jsx';
 import TrainingReport from './components/TrainingReport.jsx';
 import TrainingLab from './components/TrainingLab.jsx';
@@ -13,13 +14,13 @@ import PixelCompanion from './components/PixelCompanion.jsx';
 import { AnnotationList, AnnotationPanel } from './components/AnnotationPanel.jsx';
 
 export default function App() {
-  const [hw3, setHw3] = useState(() => window.location.hash.startsWith('#hw3'));
+  const [page, setPage] = useState(() => window.location.hash || '#hw4');
   useEffect(() => {
-    const update = () => setHw3(window.location.hash.startsWith('#hw3'));
+    const update = () => setPage(window.location.hash || '#hw4');
     window.addEventListener('hashchange', update);
     return () => window.removeEventListener('hashchange', update);
   }, []);
-  return hw3 ? <HW3 /> : <SoundLab />;
+  return page.startsWith('#hw3') ? <HW3 /> : page.startsWith('#hw2') ? <SoundLab /> : <HW4 />;
 }
 
 function SoundLab() {

@@ -1,3 +1,29 @@
+# Sound Detective — HW4 Optimized Final Application
+
+A ten-class urban-sound application with WAV upload, held-out examples, live model comparison, waveform inspection, score visualization, JSON export and a ten-fold evidence dashboard.
+
+**Start here:** [HW4 results and reproduction](training/hw4/README.md) · [Five-page report](training/hw4/report.pdf) · [Optimization protocol](training/hw4/optimized/README.md) · [Demo script](training/hw4/demo-script.txt)
+
+The optimized transfer gMLP scores **80.70%** mean accuracy versus **63.81%** for HW3 fixed fusion (**+16.88 points**). Macro F1 is **0.8098**. The initial failed 58.51% experiment and a same-encoder linear control are retained. Improvements involve external pretraining and representation changes, not architecture alone.
+
+## Quick start (Python 3.11; Node >=22.12)
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+npm --prefix frontend ci
+python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
+```
+
+In a second terminal run `npm --prefix frontend run dev`, then open **http://127.0.0.1:5173/#hw4**. Keep both servers running. Encoder and head weights are included; you can upload a WAV without downloading training data. For built-in examples, run `python -m training.hw3.prepare` once (approximately 6 GB download plus extraction space). Uninstalled examples are disabled. See [encoder licensing and attribution](training/hw4/optimized/ATTRIBUTION.md).
+
+For alternate backend ports set `SOUND_API_URL`, e.g. `SOUND_API_URL=http://127.0.0.1:8001 npm --prefix frontend run dev -- --port 5174`. This also applies to Vite preview. Earlier interfaces remain at `#hw2` and `#hw3`.
+
+Verify with `python -m pytest -q`, `npm --prefix frontend test`, and `npm --prefix frontend run build`. Optional report/video dependencies are in `training/hw4/requirements-artifacts.txt`; they are unnecessary for inference.
+
+---
+
 # HW3: Temporal feature gating on UrbanSound8K
 
 HW3 extends the HW2 sound-classification design to 8,732 urban audio clips and compares a global MLP, concatenation, fixed fusion, and learned gating under a predeclared ten-fold protocol.
