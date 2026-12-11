@@ -27,7 +27,8 @@ for i,d in enumerate(raw):
     lengths.append(sf.info(wav).duration+1.5)
 examples=json.loads((ROOT/'training/hw4/results/examples.json').read_text())
 success=next(x for x in examples if x['case']=='success' and x['actual']==3)
-failure=next(x for x in examples if x['case']=='failure' and x['actual']==7)
+failures=[x for x in examples if x['case']=='failure']
+failure=next((x for x in failures if x['actual']==7),failures[0])
 with sync_playwright() as p:
     browser=p.chromium.launch()
     for i,seconds in enumerate(lengths):

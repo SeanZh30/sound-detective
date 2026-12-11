@@ -1,10 +1,10 @@
-# Sound Detective — HW4 Final Application
+# Sound Detective — HW4 Optimized Final Application
 
-A working ten-class urban-sound application with WAV upload, held-out examples, three-model live comparison, waveform inspection, score visualization, JSON export, and a ten-fold evaluation dashboard.
+A ten-class urban-sound application with WAV upload, held-out examples, live model comparison, waveform inspection, score visualization, JSON export and a ten-fold evidence dashboard.
 
-**Start here:** [HW4 methods, results and reproduction](training/hw4/README.md) · [Five-page report](training/hw4/report.pdf) · [Demo script](training/hw4/demo-script.txt)
+**Start here:** [HW4 results and reproduction](training/hw4/README.md) · [Five-page report](training/hw4/report.pdf) · [Optimization protocol](training/hw4/optimized/README.md) · [Demo script](training/hw4/demo-script.txt)
 
-The new gMLP experiment scored **58.51%** mean fold accuracy; HW3 fixed fusion remains strongest at **63.81%**. Both are available in the live interface. The report includes this negative result and its limitations.
+The optimized transfer gMLP scores **80.70%** mean accuracy versus **63.81%** for HW3 fixed fusion (**+16.88 points**). Macro F1 is **0.8098**. The initial failed 58.51% experiment and a same-encoder linear control are retained. Improvements involve external pretraining and representation changes, not architecture alone.
 
 ## Quick start (Python 3.11; Node >=22.12)
 
@@ -16,11 +16,11 @@ npm --prefix frontend ci
 python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
 ```
 
-In a second terminal, run `npm --prefix frontend run dev`, then open **http://127.0.0.1:5173/#hw4**. Keep both servers running. Weights are included; you can immediately upload a WAV without downloading training data. For built-in held-out examples, run `python -m training.hw3.prepare` once (approximately 6 GB download plus extraction space). Uninstalled examples are disabled and uploads remain available. See the HW4 README for data licensing and input limits.
+In a second terminal run `npm --prefix frontend run dev`, then open **http://127.0.0.1:5173/#hw4**. Keep both servers running. Encoder and head weights are included; you can upload a WAV without downloading training data. For built-in examples, run `python -m training.hw3.prepare` once (approximately 6 GB download plus extraction space). Uninstalled examples are disabled. See [encoder licensing and attribution](training/hw4/optimized/ATTRIBUTION.md).
 
-For alternate backend ports set `SOUND_API_URL`, e.g. `SOUND_API_URL=http://127.0.0.1:8001 npm --prefix frontend run dev -- --port 5174`. This setting also applies to Vite preview. The existing HW2 interface remains at `#hw2` and the HW3 presentation at `#hw3`.
+For alternate backend ports set `SOUND_API_URL`, e.g. `SOUND_API_URL=http://127.0.0.1:8001 npm --prefix frontend run dev -- --port 5174`. This also applies to Vite preview. Earlier interfaces remain at `#hw2` and `#hw3`.
 
-Verify with `python -m pytest -q`, `npm --prefix frontend test`, and `npm --prefix frontend run build`. Optional report/video tools are in `training/hw4/requirements-artifacts.txt`; they are unnecessary for inference.
+Verify with `python -m pytest -q`, `npm --prefix frontend test`, and `npm --prefix frontend run build`. Optional report/video dependencies are in `training/hw4/requirements-artifacts.txt`; they are unnecessary for inference.
 
 ---
 

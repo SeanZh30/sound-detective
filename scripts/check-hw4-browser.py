@@ -7,7 +7,8 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'output/hw4';OUT.mkdir(parents=True,exist_ok=True)
 examples=json.loads((ROOT/'training/hw4/results/examples.json').read_text())
 success=next(x for x in examples if x['case']=='success' and x['actual']==3)
-failure=next(x for x in examples if x['case']=='failure' and x['actual']==7)
+failures=[x for x in examples if x['case']=='failure']
+failure=next((x for x in failures if x['actual']==7),failures[0])
 with sync_playwright() as p:
     browser=p.chromium.launch()
     page=browser.new_page(viewport={'width':1440,'height':1000},device_scale_factor=1)

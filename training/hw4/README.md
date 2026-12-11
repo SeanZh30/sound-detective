@@ -1,3 +1,44 @@
+# HW4: Optimized Sound Detective
+
+The final application compares the global MLP, HW3 fixed fusion and the optimized **frozen PANNs Cnn6 + regularized residual gMLP** on real uploaded or held-out audio. All seven evaluated systems remain visible in the evidence dashboard.
+
+## Final measured results
+
+| Model | Mean accuracy ± fold SD | Mean macro F1 | Trainable parameters |
+|---|---:|---:|---:|
+| Global MLP | 57.86% ± 5.71 | 0.5895 | 11,466 |
+| Concatenation | 60.46% ± 4.11 | 0.6101 | 54,474 |
+| Fixed fusion | 63.81% ± 5.23 | 0.6511 | 54,538 |
+| Scalar gate | 61.81% ± 4.67 | 0.6249 | 54,667 |
+| Initial gMLP | 58.51% ± 5.39 | 0.5845 | 62,214 |
+| Transfer linear control | 80.36% ± 3.54 | 0.8096 | 5,130 |
+| Optimized transfer gMLP | 80.70% ± 3.57 | 0.8098 | 28,466 |
+
+The optimized model changes accuracy by **+16.88 percentage points** against fixed fusion and wins **10/10 folds**. Its macro F1 is **0.8098**. The same-encoder linear control reaches **80.36%**, so gains over HW3 must not be attributed entirely to gMLP. Both transfer systems also use 4,567,104 frozen encoder parameters, additional to the trainable counts above.
+
+The initial 58.51% gMLP experiment is preserved below and in `report-initial.pdf`; its raw run files and weights were not altered. The follow-up is exploratory because earlier benchmark results were already inspected. External pretraining-content overlap has not been audited.
+
+## Methods and reproduction
+
+See [optimization protocol](optimized/README.md) and [encoder attribution](optimized/ATTRIBUTION.md). Each outer fold selects one of two fixed regularization settings and its checkpoint solely using that fold's validation loss. There is no global cross-fold configuration selection. The original source-isolated test partitions are reused. The original AudioSet checkpoint is used, not HW2's six-class fine-tuned model.
+
+```bash
+python -m training.hw4.optimized.prepare
+python -m training.hw4.optimized.train
+python -m training.hw4.analyze
+python scripts/update-hw4-docs.py
+python scripts/build-hw4-demo-script.py
+python scripts/build-hw4-report.py
+```
+
+The frozen encoder and all selected heads are committed. Uploaded WAV inference works without the original training audio. Built-in held-out examples require the original dataset; run `python -m training.hw3.prepare` once. Follow the repository-root quick start to run FastAPI and Vite.
+
+Current deliverables: `report.pdf` (five pages), `demo-script.txt`, and the locally generated `output/hw4/sound-detective-hw4-demo.mp4` and `output/hw4/Sound-Detective-HW4.zip`. Optional artifact dependencies and browser/video commands appear below. The student still needs to verify personal AI-use hours and actual course coverage.
+
+---
+
+## Initial experiment documentation (historical, retained)
+
 # HW4: From sound experiments to a working application
 
 The final project connects UrbanSound8K ten-class inference to a React/FastAPI application and evaluates a new residual feature-token gMLP. The original HW2 lab and HW3 research viewer remain at `#hw2` and `#hw3`; the default page and `#hw4` open the final application.

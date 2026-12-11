@@ -2,3 +2,4 @@
 /* Isolate native controls from the original dark-theme lab. */
 .hw4{color-scheme:light}.h4-source select,.h4-source option{color:var(--ink)}.h4-wave{gap:0;overflow:hidden}.h4-wave i{min-width:0;flex:1 1 0}.h4-brand small{display:inline-block}
 @media(max-width:760px){.h4-brand small{display:none}}
+.h4-fold-chart i.transfer{background:var(--accent)}

@@ -1,0 +1,16 @@
+{
+  "device": "mps",
+  "seconds": 327.32532920799713,
+  "shape": [
+    8732,
+    5,
+    512
+  ],
+  "version": "audioset-cnn6-32k-5s-global-four-fc512-v1",
+  "pretrained_url": "https://zenodo.org/records/3987831/files/Cnn6_mAP%3D0.343.pth?download=1",
+  "pretrained_md5": "e25e26b84585b14c7754c91e48efc9be",
+  "source_sha256": "8a17541944f2623a2a0164e072ac2f915dcedca99968083cc44bfbc7eb682275",
+  "encoder_parameters": 4567104,
+  "frozen": true,
+  "external_pretraining_overlap_audited": false
+}
