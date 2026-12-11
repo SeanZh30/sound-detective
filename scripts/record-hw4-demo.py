@@ -1,5 +1,6 @@
 """Record six real browser scenes with disclosed synthetic narration (macOS)."""
 import json
+import os
 import re
 import subprocess
 import time
@@ -32,8 +33,8 @@ with sync_playwright() as p:
     for i,seconds in enumerate(lengths):
         context=browser.new_context(viewport={'width':1440,'height':900},record_video_dir=str(OUT),record_video_size={'width':1440,'height':900})
         page=context.new_page();video=page.video
-        page.goto('http://127.0.0.1:5174/#hw4');page.wait_for_function("document.querySelector('select').options.length > 1")
-        # Time begins after page load; crop the startup in the encoded segment.
+        page.goto(os.environ.get('SOUND_APP_URL', 'http://127.0.0.1:5173/#hw4'));page.wait_for_function("document.querySelector('select').options.length > 1")
+        # Allow the page to load before scheduling scene actions.
         initial=time.monotonic();actions=[]
         if i==1:
             actions=[(3,lambda:page.get_by_label('Or explore a test recording').select_option(success['filename'])),

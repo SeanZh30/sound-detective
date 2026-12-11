@@ -1,5 +1,6 @@
 """Live end-to-end check against running Vite and FastAPI servers."""
 import json
+import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
@@ -11,7 +12,7 @@ with sync_playwright() as p:
     browser=p.chromium.launch()
     page=browser.new_page(viewport={'width':1440,'height':1000},device_scale_factor=1)
     errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-    page.goto('http://127.0.0.1:5174/#hw4')
+    page.goto(os.environ.get('SOUND_APP_URL', 'http://127.0.0.1:5173/#hw4'))
     page.get_by_role('option',name='Choose a held-out example').wait_for(state='attached')
     page.wait_for_function("document.querySelector('select').options.length > 1")
     page.screenshot(path=str(OUT/'studio.png'),full_page=True)

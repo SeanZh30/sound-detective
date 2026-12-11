@@ -52,3 +52,18 @@ Saved runs resume only when config and cache SHA-256 match. For a genuinely fres
 - `output/hw4/`: local screenshots, browser verification, generated video and submission ZIP (Git-ignored).
 - AI assistance: OpenAI Codex (GPT-6) inspected the previous project, designed and implemented the new experiment, ran training/evaluation, developed the UI/API, wrote tests and documentation, and produced report/demo materials. The user requested help in Chinese and supplied the HW3 branch; the assistant iterated using test failures, browser checks and actual metrics. The negative experiment is retained. Automated checks do not substitute for the student's understanding.
 - The author must verify prior AI interaction hours and course coverage; these cannot be inferred from repository history. This session's elapsed wall time is recorded in `session.json`; it is not the user's active interaction time.
+
+### Rebuild report and demo
+
+```bash
+pip install -r training/hw4/requirements-artifacts.txt
+python -m playwright install chromium
+# Start both application servers first (default frontend port 5173).
+python scripts/check-hw4-browser.py
+python scripts/build-hw4-report.py
+# macOS only: uses the installed Samantha voice and records real browser actions.
+python scripts/record-hw4-demo.py
+python scripts/package-hw4.py
+```
+
+Set `SOUND_APP_URL=http://127.0.0.1:5174/#hw4` for the browser scripts if using the alternate port. The video script requires the original dataset for its demonstrated held-out examples. The report can rebuild from committed results and the committed interface screenshot without raw audio. The ZIP contains tracked project files, the report and locally generated demo when present; raw data, environments and node_modules are excluded.
